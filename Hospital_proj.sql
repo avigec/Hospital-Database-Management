@@ -203,7 +203,21 @@ VALUES(201, 13, 26, '2026-12-20 10:00:00', 'Scheduled');
 SELECT * FROM Appointments;
 
 
+-- CREATE DOCTOR CREDENTIAL TABLE (used by VIEW_DOCTOR_DATA)
+-- NOTE: sample data only. Real credentials are not stored in this repository.
+CREATE TABLE doctor_credential
+(
+ doctor_id int primary key,
+ user_name varchar(50) not null,
+ password varchar(100) not null,
+ foreign key (doctor_id) references doctors(doctorid)
+);
 
+INSERT INTO doctor_credential (doctor_id, user_name, password)
+VALUES
+(1, 'Dr. A1', 'sample_password_1'),
+(2, 'Dr. A2', 'sample_password_2'),
+(3, 'Dr. A3', 'sample_password_3');
 -- POINT 5
 
 DELIMITER $$
